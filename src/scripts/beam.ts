@@ -94,7 +94,7 @@ export function mountBeam(canvas: HTMLCanvasElement) {
     sync();
   }).observe(surface);
   document.addEventListener("visibilitychange", sync);
-  window.addEventListener("beacon-motion", sync);
+  window.addEventListener("beavance-motion", sync);
   media.addEventListener("change", sync);
   resize();
 }

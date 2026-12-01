@@ -1,13 +1,13 @@
-export const company = "Beacon Advancement Enterprise";
+export const company = "Beavance";
 export const email = "brightaddy40@gmail.com";
 export const whatsapp =
   "https://wa.me/233203443980?text=" +
-  encodeURIComponent("Hello Addy, I’d like to discuss a project with Beacon.");
+  encodeURIComponent("Hello Addy, I’d like to discuss a project with Beavance.");
 export const links = [
   ["Services", "services"],
   ["Process", "process"],
   ["Work", "work"],
-  ["Why Beacon", "why"],
+  ["Why Beavance", "why"],
   ["FAQ", "faq"],
 ];
 export const services = [
@@ -178,7 +178,7 @@ export const faqs = [
   ],
   [
     "Do you work with international clients?",
-    "Yes. Beacon is based in Ghana and works with clients locally and internationally, including in Europe. We agree on meeting times, communication and handover at the start.",
+    "Yes. Beavance is based in Ghana and works with clients locally and internationally, including in Europe. We agree on meeting times, communication and handover at the start.",
   ],
   [
     "Do you offer ongoing support?",

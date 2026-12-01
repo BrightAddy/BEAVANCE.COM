@@ -67,7 +67,7 @@ export async function handleInquiry(request, save) {
     return json(
       {
         error:
-          "We could not save the inquiry. Please retry or contact Beacon directly.",
+          "We could not save the inquiry. Please retry or contact Beavance directly.",
       },
       503,
     );

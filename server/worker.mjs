@@ -1,6 +1,6 @@
 import { handleInquiry, insert, args } from "./inquiry.mjs";
 // Replaced at build time with Astro's pre-rendered files. No client-side app boot is required.
-const assets = __BEACON_FILES__;
+const assets = __BEAVANCE_FILES__;
 export default {
   async fetch(request, env) {
     let path = new URL(request.url).pathname;

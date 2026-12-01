@@ -9,7 +9,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const mobile = matchMedia("(max-width: 799px)");
 let paused = reduced.matches;
 try {
-  paused = paused || sessionStorage.getItem("beacon-motion") === "off";
+  paused = paused || sessionStorage.getItem("beavance-motion") === "off";
 } catch {}
 let motionController: undefined | { dispose: () => void };
 let motionVersion = 0;
@@ -41,7 +41,7 @@ function setMotion() {
           motionController = setup(setStageFromScroll);
       })
       .catch(() => {});
-  window.dispatchEvent(new Event("beacon-motion"));
+  window.dispatchEvent(new Event("beavance-motion"));
 }
 const menu = $<HTMLDialogElement>("#mobile-menu"),
   menuBtn = $<HTMLButtonElement>(".menu-toggle");
@@ -208,7 +208,7 @@ $("[data-motion]").addEventListener("click", () => {
   if (reduced.matches) return;
   paused = !paused;
   try {
-    sessionStorage.setItem("beacon-motion", paused ? "off" : "on");
+    sessionStorage.setItem("beavance-motion", paused ? "off" : "on");
   } catch {}
   setMotion();
 });
@@ -334,7 +334,7 @@ form.addEventListener("submit", async (e) => {
     requestId = crypto.randomUUID();
   } catch {
     status.textContent =
-      "Your submission could not be confirmed. Try again, or contact Beacon by email or WhatsApp.";
+      "Your submission could not be confirmed. Try again, or contact Beavance by email or WhatsApp.";
   } finally {
     pending = false;
     btn.disabled = false;

@@ -1,6 +1,6 @@
-# Beacon Advancement Enterprise
+# Beavance
 
-Beacon’s marketing site introduces the studio’s services, follows a sample WhatsApp order from message to fulfilment, and lets visitors request a call. The project includes the original artwork, responsive assets, editable components, the server-side inquiry handler and a database migration.
+Beavance’s marketing site introduces the studio’s services, follows a sample WhatsApp order from message to fulfilment, and lets visitors request a call. The project includes the original artwork, responsive assets, editable components, the server-side inquiry handler and a database migration.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Astro writes the pre-rendered site to `dist/client`. The build also creates a se
 
 The Netlify build sets the native form action to `/thanks/` and marks the form for Netlify’s build-time detection. Fields and the honeypot are present in the pre-rendered HTML. A static file server without form processing will need its own POST endpoint.
 
-### Hosted Beacon site
+### Hosted Beavance site
 
 The hosted edition serves the Astro output and handles `POST /api/inquiry` in a Worker. Its D1 binding is `DB`; the initial schema and migration history are in `drizzle/`. The hosting workflow applies the migration on publication. The owner can review submissions in the site database’s **inquiries** table. Rows contain the submission date, name, email, company, project description and optional budget. There is no public route to read inquiries.
 

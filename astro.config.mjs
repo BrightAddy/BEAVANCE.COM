@@ -5,7 +5,7 @@ export default defineConfig({
   site:
     process.env.SITE_URL ||
     process.env.URL ||
-    "https://beacon-advancement-studio.cubicbison16.chatgpt.site",
+    "https://beavance.com",
   output: "static",
   outDir: "./dist/client",
   devToolbar: { enabled: false },

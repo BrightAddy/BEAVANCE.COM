@@ -22,8 +22,8 @@ import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-
 import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 const base = Astro.site!;
 const desc =
-  "Beacon builds workflow automations, websites and web apps, and provides dependable IT support for teams in Ghana and internationally.";
-const title = "Beacon — Systems that keep your business moving";
+  "Beavance builds workflow automations, websites and web apps, and provides dependable IT support for teams in Ghana and internationally.";
+const title = "Beavance — Systems that keep your business moving";
 const org = {
   "@context": "https://schema.org",
   "@graph": [
@@ -31,7 +31,6 @@ const org = {
       "@type": "Organization",
       "@id": new URL("#organization", base).href,
       name: company,
-      alternateName: "Beacon",
       url: base.href,
       email,
       telephone: "+233203443980",
@@ -75,7 +74,7 @@ const org = {
       content={new URL("media/social.jpg", base).href}
     /><meta
       property="og:image:alt"
-      content="Beacon’s signal tower illuminating a dark grid beside the company wordmark."
+      content="Beavance’s signal tower illuminating a dark grid beside the company wordmark."
     />
     <meta name="twitter:card" content="summary_large_image" /><meta
       name="twitter:title"
@@ -170,7 +169,7 @@ const org = {
             <div class="hero-kicker mono">
               <span class="signal-bars" aria-hidden="true"
                 ><b></b><b></b><b></b><b></b></span
-              > BEACON ADVANCEMENT ENTERPRISE
+              > BEAVANCE
             </div>
             <h1 id="headline">
               <span class="h-line"><span>We build the</span></span><span
@@ -368,7 +367,7 @@ const org = {
         </div>
       </section>
       <section id="why" class="section shell">
-        <SectionHead tag="Why Beacon" title="Built for the day after launch." />
+        <SectionHead tag="Why Beavance" title="Built for the day after launch." />
         <div class="principles">
           {
             principles.map(([icon, t, p]) => (
@@ -390,13 +389,13 @@ const org = {
               <span>AB</span>
             </div><div>
               <p class="founder-name">Addy Bright</p><span class="micro-label"
-                >Founder, Beacon</span>
+                >Founder, Beavance</span>
             </div>
           </div><div>
             <div class="eyebrow"><i></i>Founder note</div><h2>
               A note from Addy.
             </h2><p>
-              I’m Addy Bright, founder of Beacon Advancement Enterprise. I hold
+              I’m Addy Bright, founder of Beavance. I hold
               a BSc in Information Technology from the University of Ghana,
               Legon, and I work as a software developer with a deep interest in
               automation.
@@ -411,7 +410,7 @@ const org = {
             <p>
               I build with Python, Node.js, React and the Claude API, and I
               connect systems with tools like Power Automate and WhatsApp. I’ve
-              worked with clients in Ghana and Europe, and I started Beacon to
+              worked with clients in Ghana and Europe, and I started Beavance to
               bring the same discipline to businesses that can’t afford
               downtime.
             </p>
@@ -428,7 +427,7 @@ const org = {
         >
           {
             faqs.map(([q, a], i) => (
-              <details class="question" name="beacon-faq" open={i === 0}>
+              <details class="question" name="beavance-faq" open={i === 0}>
                 <>
                   <summary>
                     {q}
@@ -545,7 +544,7 @@ const org = {
               >
                 Inquiry received.
               </h3><p>
-                Thank you for telling us about your project. Beacon will follow
+                Thank you for telling us about your project. Beavance will follow
                 up using the email address you provided.
               </p><button type="button" class="btn ghost" id="again"
                 >Send another inquiry</button>
@@ -564,7 +563,7 @@ const org = {
           </nav>
         </div><div class="footer-base">
           <small
-            >© 2026 Beacon Advancement Enterprise. All rights reserved.</small
+            >© 2026 Beavance. All rights reserved.</small
           ><span>Social links coming soon</span><a href="#home"
             >Back to top <Icon name="up" size={14} /></a>
         </div>

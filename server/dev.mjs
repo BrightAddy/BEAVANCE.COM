@@ -43,7 +43,7 @@ function middleware(req, res, next) {
 }
 export function inquiryPlugin() {
   return {
-    name: "beacon-dev-inquiries",
+    name: "beavance-dev-inquiries",
     configureServer(server) {
       server.middlewares.use(middleware);
     },

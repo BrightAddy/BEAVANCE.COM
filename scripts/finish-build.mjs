@@ -37,7 +37,7 @@ await mkdir("dist/.openai", { recursive: true });
 const handler = await readFile("server/inquiry.mjs", "utf8");
 const worker = (await readFile("server/worker.mjs", "utf8"))
   .replace(/^import .*\n/, "")
-  .replace("__BEACON_FILES__", () => JSON.stringify(assets));
+  .replace("__BEAVANCE_FILES__", () => JSON.stringify(assets));
 await writeFile("dist/server/index.js", handler + "\n" + worker);
 await copyFile(".openai/hosting.json", "dist/.openai/hosting.json");
 console.log(
