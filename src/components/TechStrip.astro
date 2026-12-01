@@ -1,0 +1,57 @@
+---
+import {
+  siPython,
+  siNodedotjs,
+  siReact,
+  siAstro,
+  siTailwindcss,
+  siClaude,
+  siLangchain,
+  siPostgresql,
+  siWhatsapp,
+} from "simple-icons";
+import Icon from "./Icon.astro";
+const tech = [
+  ["Power Automate", null],
+  ["Python", siPython],
+  ["Node.js", siNodedotjs],
+  ["React", siReact],
+  ["Astro", siAstro],
+  ["Tailwind CSS", siTailwindcss],
+  ["Claude API", siClaude],
+  ["LangChain", siLangchain],
+  ["Microsoft 365", null],
+  ["PostgreSQL", siPostgresql],
+  ["WhatsApp Business", siWhatsapp],
+] as const;
+---
+
+<div class="tech-strip" aria-label="Technologies we work with">
+  <div class="tech-label">
+    <span class="tech-chevron">∕∕</span> OUR STACK
+  </div><div class="tech-window">
+    <div class="tech-track">
+      {
+        [0, 1].map((copy) => (
+          <div class="tech-group" aria-hidden={copy === 1 ? "true" : undefined}>
+            {tech.map(([name, icon]) => (
+              <span>
+                {icon ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={icon.path} />
+                  </svg>
+                ) : (
+                  <Icon
+                    name={name === "Power Automate" ? "layers" : "grid"}
+                    size={20}
+                  />
+                )}{" "}
+                {name}
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

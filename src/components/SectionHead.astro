@@ -1,0 +1,7 @@
+---
+const { tag, title, body = "" } = Astro.props;
+---
+
+<div class="section-head">
+  <div class="eyebrow"><i></i>{tag}</div><h2>{title}</h2>{body && <p>{body}</p>}
+</div>

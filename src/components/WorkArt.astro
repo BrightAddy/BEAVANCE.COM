@@ -1,0 +1,80 @@
+---
+import Icon from "./Icon.astro";
+const { kind } = Astro.props;
+---
+
+<div class={"work-art art-" + kind} aria-hidden="true">
+  <div class="work-grid"></div>
+  {
+    kind === "shop" ? (
+      <div class="shop-art">
+        <>
+          <div class="mini-phone">
+            <>
+              <div class="mini-notch" />
+              <Icon name="message" size={23} />
+              <div class="chat-line" />
+              <div class="chat-line" />
+            </>
+          </div>
+          <div class="float-tag">
+            <Icon name="box" size={16} /> Order flow
+          </div>
+        </>
+      </div>
+    ) : kind === "outreach" ? (
+      <div class="outreach-art">
+        <>
+          <div class="mail-layer offset2" />
+          <div class="mail-layer offset1" />
+          <div class="mail-layer face">
+            <>
+              <Icon name="mail" size={34} />
+              <b />
+              <i />
+            </>
+          </div>
+        </>
+      </div>
+    ) : kind === "incident" ? (
+      <div class="monitor-art">
+        <>
+          <div class="monitor-head">
+            <>
+              <i />
+              <i />
+              <i />
+            </>
+          </div>
+          <svg viewBox="0 0 250 65">
+            <path
+              d="M0 38h42l8-7 7 6h24l7-17 9 28 12-43 10 55 9-22h29l7-10 6 10h80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            />
+          </svg>
+        </>
+      </div>
+    ) : (
+      <svg
+        class="build-art"
+        viewBox="0 0 240 115"
+        fill="none"
+        stroke="currentColor"
+      >
+        {[0, 12, 24, 36, 48, 60, 72].map((x) => (
+          <path
+            d={
+              "M" +
+              (28 + x) +
+              " 105V48l78-38 55 22v73M" +
+              (28 + x) +
+              " 48l55 22 78-38"
+            }
+          />
+        ))}
+      </svg>
+    )
+  }
+</div>

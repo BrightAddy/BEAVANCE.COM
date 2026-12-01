@@ -1,0 +1,578 @@
+---
+import "../styles/site.css";
+import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
+import TechStrip from "../components/TechStrip.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ServiceArt from "../components/ServiceArt.astro";
+import WorkArt from "../components/WorkArt.astro";
+import {
+  company,
+  email,
+  whatsapp,
+  links,
+  services,
+  stages,
+  process as steps,
+  work,
+  principles,
+  faqs,
+} from "../content";
+import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import bodyFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+const base = Astro.site!;
+const desc =
+  "Beacon builds workflow automations, websites and web apps, and provides dependable IT support for teams in Ghana and internationally.";
+const title = "Beacon — Systems that keep your business moving";
+const org = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": new URL("#organization", base).href,
+      name: company,
+      alternateName: "Beacon",
+      url: base.href,
+      email,
+      telephone: "+233203443980",
+      logo: new URL("favicon.svg", base).href,
+      address: { "@type": "PostalAddress", addressCountry: "GH" },
+      founder: { "@type": "Person", name: "Addy Bright" },
+    },
+    {
+      "@type": "WebSite",
+      name: company,
+      url: base.href,
+      publisher: { "@id": new URL("#organization", base).href },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{title}</title><meta name="description" content={desc} /><meta
+      name="theme-color"
+      content="#05081A"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link
+      rel="canonical"
+      href={base.href}
+    />
+    <meta property="og:type" content="website" /><meta
+      property="og:site_name"
+      content={company}
+    /><meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={desc}
+    /><meta property="og:url" content={base.href} /><meta
+      property="og:image"
+      content={new URL("media/social.jpg", base).href}
+    /><meta
+      property="og:image:alt"
+      content="Beacon’s signal tower illuminating a dark grid beside the company wordmark."
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    /><meta name="twitter:description" content={desc} /><meta
+      name="twitter:image"
+      content={new URL("media/social.jpg", base).href}
+    />
+    <link
+      rel="preload"
+      href={displayFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    /><link
+      rel="preload"
+      href={bodyFont}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <noscript
+      ><style>
+        .menu-toggle,
+        .motion-toggle,
+        .stages button {
+          display: none;
+        }
+        .hero h1 span {
+          opacity: 1;
+        }
+        .fallback-stages {
+          margin-top: 20px;
+        }
+      </style></noscript
+    >
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="nav-bar">
+        <Logo /><nav class="desktop-nav" aria-label="Main navigation">
+          {links.map(([name, id]) => <a href={"#" + id}>{name}</a>)}
+        </nav>
+        <a class="btn gold nav-cta" href="#contact"
+          ><Icon name="calendar" size={16} />Book a call</a
+        >
+        <button
+          class="menu-toggle icon-btn"
+          aria-label="Open navigation"
+          aria-controls="mobile-menu"
+          aria-expanded="false"><Icon name="menu" /></button>
+      </div>
+    </header>
+    <dialog class="menu-sheet" id="mobile-menu" aria-label="Navigation">
+      <div class="sheet-top">
+        <Logo /><button
+          class="icon-btn close-menu"
+          aria-label="Close navigation"><Icon name="close" /></button>
+      </div><nav aria-label="Mobile navigation">
+        {
+          [...links, ["Book a call", "contact"]].map(([name, id]) => (
+            <a href={"#" + id}>{name}</a>
+          ))
+        }
+      </nav>
+    </dialog>
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="headline">
+        <div class="hero-scene" aria-hidden="true">
+          <picture
+            ><source
+              media="(max-width:639px)"
+              srcset="/media/tower-mobile.webp"
+            /><img
+              class="tower"
+              src="/media/tower-wide.webp"
+              srcset="/media/tower-wide.webp 1920w, /media/tower-medium.webp 1160w"
+              sizes="100vw"
+              fetchpriority="high"
+              width="1920"
+              height="768"
+              alt=""
+            /></picture
+          >
+          <canvas id="beam"></canvas><div class="scene-shade"></div>
+        </div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-inner shell">
+          <div class="hero-copy">
+            <div class="hero-kicker mono">
+              <span class="signal-bars" aria-hidden="true"
+                ><b></b><b></b><b></b><b></b></span
+              > BEACON ADVANCEMENT ENTERPRISE
+            </div>
+            <h1 id="headline">
+              <span class="h-line"><span>We build the</span></span><span
+                class="h-line"><span>systems that keep</span></span
+              ><span class="h-line"
+                ><span>your business <em>moving.</em></span></span>
+            </h1>
+            <p class="hero-sub">
+              Automation, web and application development, and dependable IT
+              support for teams that can’t afford downtime.
+            </p>
+            <div class="hero-actions">
+              <a class="btn gold" href="#contact"
+                ><Icon name="calendar" size={18} />Book a free call</a
+              ><a class="btn ghost" href="#work"
+                ><Icon name="grid" size={17} />See our work</a>
+            </div>
+            <div class="trust">
+              <span class="status-dot"></span>Available for new projects<span
+                class="trust-rule"></span><span class="trust-services"
+                >Automation · Web &amp; Apps · IT Support</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-foot shell">
+          <a href="#stack" class="scroll-cue"
+            ><span class="scroll-line"></span>Scroll to explore</a
+          ><button
+            type="button"
+            class="motion-toggle"
+            data-motion
+            aria-pressed="true"
+            aria-label="Pause ambient motion"
+            ><span class="wave-bars" aria-hidden="true"
+              >{
+                [3, 7, 12, 6, 15, 10, 5, 11, 6, 3].map((h) => (
+                  <i style={"--h:" + h + "px"} />
+                ))
+              }</span
+            ><span class="motion-label">Signal on</span><span
+              class="play-indicator"><Icon name="pause" size={12} /></span
+            ></button>
+        </div>
+      </section>
+      <div id="stack"><TechStrip /></div>
+      <section id="services" class="section shell">
+        <SectionHead
+          tag="Services"
+          title="What we build."
+          body="Three ways we help your team move from manual effort to dependable systems."
+        />
+        <div class="services-grid">
+          {
+            services.map((s) => (
+              <article class={"service-card spotlight svc-" + s.art}>
+                <>
+                  <div class="service-icon">
+                    <Icon name={s.art} size={25} />
+                  </div>
+                  <h3>{s.title}</h3>
+                  <p>{s.intro}</p>
+                  <ServiceArt kind={s.art} />
+                  <ul>
+                    {s.items.map((i) => (
+                      <li>{i}</li>
+                    ))}
+                  </ul>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+      <section id="showcase" class="section showcase-band">
+        <div class="shell">
+          <div class="showcase-head">
+            <SectionHead
+              tag="How it works"
+              title="From message to order."
+              body="Follow a sample WhatsApp order through four connected steps."
+            /><button class="btn ghost js-only" id="run-demo"
+              ><Icon name="play" size={16} /><span>Run the workflow</span
+              ></button>
+          </div>
+          <div class="demo-console">
+            <div class="console-bar">
+              <span><i class="indicator"></i>Workflow simulator</span><span
+                class="mono">Interactive demo</span>
+            </div>
+            <div class="stages">
+              {
+                stages.map((s, i) => (
+                  <button
+                    class:list={["stage", { selected: i === 0 }]}
+                    data-stage={i}
+                    aria-pressed={i === 0 ? "true" : "false"}
+                  >
+                    <>
+                      <div class="stage-icon">
+                        <Icon name={s.icon} size={23} />
+                      </div>
+                      <small>{s.tool}</small>
+                      <strong>{s.title}</strong>
+                    </>
+                  </button>
+                ))
+              }
+            </div>
+            <div class="demo-detail">
+              <div>
+                <span class="micro-label" id="event-name"
+                  >{stages[0].event}</span
+                ><h3 id="event-preview">{stages[0].preview}</h3>
+              </div><p id="stage-desc">{stages[0].copy}</p>
+            </div>
+            <div class="sr-only" id="demo-status" aria-live="polite"></div>
+          </div>
+          <noscript
+            ><ol class="fallback-stages">
+              {
+                stages.map((s) => (
+                  <li>
+                    <b>{s.title}</b> — {s.copy}
+                  </li>
+                ))
+              }
+            </ol></noscript
+          >
+        </div>
+      </section>
+      <section id="process" class="section shell split">
+        <div>
+          <SectionHead
+            tag="Process"
+            title="A clear path to launch."
+            body="From the first conversation to the work that follows go-live."
+          />
+        </div>
+        <ol class="steps">
+          {
+            steps.map(([title, body]) => (
+              <li>
+                <>
+                  <div class="step-point" />
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section id="work" class="section work-section">
+        <div class="shell">
+          <SectionHead
+            tag="Selected work"
+            title="Systems in practice."
+            body="A selection of automation, infrastructure and web projects."
+          />
+          <div class="work-cards">
+            {
+              work.map((w, i) => (
+                <article class="work-card">
+                  <>
+                    <WorkArt kind={w.art} />
+                    <div class="work-info">
+                      <>
+                        <span class="micro-label">{w.category}</span>
+                        <h3>{w.title}</h3>
+                        <p>{w.short}</p>
+                        <details class="project">
+                          <>
+                            <summary>
+                              Project details <Icon name="plus" size={17} />
+                            </summary>
+                            <div>
+                              <ul>
+                                {w.scope.map((s) => (
+                                  <li>{s}</li>
+                                ))}
+                              </ul>
+                              {w.status && (
+                                <p class="project-status">{w.status}</p>
+                              )}
+                            </div>
+                          </>
+                        </details>
+                      </>
+                    </div>
+                  </>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+      <section id="why" class="section shell">
+        <SectionHead tag="Why Beacon" title="Built for the day after launch." />
+        <div class="principles">
+          {
+            principles.map(([icon, t, p]) => (
+              <article>
+                <>
+                  <Icon name={icon} size={26} />
+                  <h3>{t}</h3>
+                  <p>{p}</p>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+      <section id="founder" class="founder-section">
+        <div class="shell founder-wrap">
+          <div class="founder-id">
+            <div class="portrait" aria-label="Founder portrait placeholder">
+              <span>AB</span>
+            </div><div>
+              <p class="founder-name">Addy Bright</p><span class="micro-label"
+                >Founder, Beacon</span>
+            </div>
+          </div><div>
+            <div class="eyebrow"><i></i>Founder note</div><h2>
+              A note from Addy.
+            </h2><p>
+              I’m Addy Bright, founder of Beacon Advancement Enterprise. I hold
+              a BSc in Information Technology from the University of Ghana,
+              Legon, and I work as a software developer with a deep interest in
+              automation.
+            </p>
+            <p>
+              My day-to-day is infrastructure monitoring, internal tools and
+              automation inside a large bank, where systems have to work every
+              single time. That shaped how I build: I care less about demos and
+              more about things that keep running, tell you when something
+              breaks, and are simple for the people using them.
+            </p>
+            <p>
+              I build with Python, Node.js, React and the Claude API, and I
+              connect systems with tools like Power Automate and WhatsApp. I’ve
+              worked with clients in Ghana and Europe, and I started Beacon to
+              bring the same discipline to businesses that can’t afford
+              downtime.
+            </p>
+            <p>
+              If something in your business is repetitive, slow or held together
+              by manual work, I’d like to hear about it.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="section shell split faq">
+        <div><SectionHead tag="FAQ" title="Before we talk." /></div><div
+          class="questions"
+        >
+          {
+            faqs.map(([q, a], i) => (
+              <details class="question" name="beacon-faq" open={i === 0}>
+                <>
+                  <summary>
+                    {q}
+                    <Icon name="plus" size={20} />
+                  </summary>
+                  <div class="answer">
+                    <p>{a}</p>
+                  </div>
+                </>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+      <section id="contact" class="section contact">
+        <div class="shell contact-grid">
+          <div>
+            <SectionHead
+              tag="Get in touch"
+              title="Tell us what’s slowing your business down."
+              body="Share a little about your team and the work you want to improve. We’ll use it to arrange an introductory call."
+            />
+            <ul class="contacts">
+              <li>
+                <Icon name="mail" /><a href={"mailto:" + email}>{email}</a>
+              </li><li>
+                <Icon name="message" /><a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer">WhatsApp · 020 344 3980</a>
+              </li><li><Icon name="pin" />Ghana</li>
+            </ul>
+          </div>
+          <div class="form-panel">
+            <form
+              name="project-inquiry"
+              id="inquiry"
+              action={import.meta.env.NETLIFY || process.env.NETLIFY
+                ? "/thanks/"
+                : "/api/inquiry"}
+              method="post"
+              data-netlify="true"
+              netlify-honeypot="website"
+            >
+              <input
+                type="hidden"
+                name="form-name"
+                value="project-inquiry"
+              /><div class="trap" aria-hidden="true">
+                <label
+                  >Website<input
+                    name="website"
+                    autocomplete="off"
+                    tabindex="-1"
+                  /></label>
+              </div>
+              <div class="field-row">
+                <label
+                  >Your name<input
+                    required
+                    name="name"
+                    autocomplete="name"
+                    maxlength="100"
+                    placeholder="Full name"
+                    aria-describedby="err-name"
+                  /><span class="err" id="err-name"></span></label
+                ><label
+                  >Work email<input
+                    required
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="254"
+                    placeholder="you@company.com"
+                    aria-describedby="err-email"
+                  /><span class="err" id="err-email"></span></label>
+              </div>
+              <label
+                >Company<input
+                  required
+                  name="company"
+                  autocomplete="organization"
+                  maxlength="180"
+                  placeholder="Company name"
+                  aria-describedby="err-company"
+                /><span class="err" id="err-company"></span></label
+              >
+              <label
+                >What do you need?<textarea
+                  name="need"
+                  required
+                  minlength="10"
+                  maxlength="4000"
+                  rows="4"
+                  placeholder="Tell us about your workflow, project or challenge…"
+                  aria-describedby="err-need"></textarea><span
+                  class="err"
+                  id="err-need"></span></label
+              >
+              <label
+                >Budget range <span class="optional">(optional)</span><input
+                  name="budget"
+                  maxlength="120"
+                  placeholder="Amount and currency, if known"
+                  aria-describedby="err-budget"
+                /><span class="err" id="err-budget"></span></label
+              >
+              <button class="btn gold" type="submit"
+                ><Icon name="mail" size={17} /><span>Send project inquiry</span
+                ></button
+              ><p class="form-status" id="form-status" role="status"></p>
+            </form><div id="form-success" hidden tabindex="-1">
+              <div class="success-icon"><Icon name="check" size={30} /></div><h3
+              >
+                Inquiry received.
+              </h3><p>
+                Thank you for telling us about your project. Beacon will follow
+                up using the email address you provided.
+              </p><button type="button" class="btn ghost" id="again"
+                >Send another inquiry</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <div class="footer-top">
+          <div>
+            <Logo footer /><p>Systems that keep your business moving.</p>
+          </div><nav aria-label="Footer navigation">
+            {links.map(([n, id]) => <a href={"#" + id}>{n}</a>)}
+          </nav>
+        </div><div class="footer-base">
+          <small
+            >© 2026 Beacon Advancement Enterprise. All rights reserved.</small
+          ><span>Social links coming soon</span><a href="#home"
+            >Back to top <Icon name="up" size={14} /></a>
+        </div>
+      </div>
+    </footer>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
