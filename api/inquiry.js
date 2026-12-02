@@ -34,6 +34,8 @@ async function sendViaResend(record) {
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    console.error(`Resend error ${res.status}: ${detail}`);
     throw new Error(`Resend error: ${res.status}`);
   }
   return true;
@@ -49,6 +51,8 @@ async function sendViaWebhook(record) {
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    console.error(`Webhook error ${res.status}: ${detail}`);
     throw new Error(`Webhook error: ${res.status}`);
   }
   return true;
@@ -58,6 +62,9 @@ async function deliver(record) {
   const sentEmail = await sendViaResend(record);
   const sentWebhook = await sendViaWebhook(record);
   if (!sentEmail && !sentWebhook) {
+    console.error(
+      "Inquiry delivery not configured: set RESEND_API_KEY or INQUIRY_WEBHOOK_URL.",
+    );
     throw new Error("No inquiry delivery target configured");
   }
 }
